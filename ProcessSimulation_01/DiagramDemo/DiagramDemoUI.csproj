@@ -1,0 +1,434 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{3E53DB6C-2083-48ED-ABE4-D5682F21148C}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>DiagramDemo</RootNamespace>
+    <AssemblyName>DiagramDemo</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <TargetFrameworkProfile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BouncyCastle.Cryptography, Version=2.0.0.0, Culture=neutral, PublicKeyToken=072edcf4a5328938, processorArchitecture=MSIL">
+      <HintPath>..\packages\BouncyCastle.Cryptography.2.3.0\lib\net461\BouncyCastle.Cryptography.dll</HintPath>
+    </Reference>
+    <Reference Include="EngineeringUnits, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\EngineeringUnits.1.1.601\lib\net472\EngineeringUnits.dll</HintPath>
+    </Reference>
+    <Reference Include="Enums.NET, Version=4.0.0.0, Culture=neutral, PublicKeyToken=7ea1c1650d506225, processorArchitecture=MSIL">
+      <HintPath>..\packages\Enums.NET.4.0.1\lib\net45\Enums.NET.dll</HintPath>
+    </Reference>
+    <Reference Include="ExtendedNumerics.BigDecimal, Version=2023.1000.0.230, Culture=neutral, PublicKeyToken=65f1315a45ad8949, processorArchitecture=MSIL">
+      <HintPath>..\packages\ExtendedNumerics.BigDecimal.2023.1000.0.230\lib\net48\ExtendedNumerics.BigDecimal.dll</HintPath>
+    </Reference>
+    <Reference Include="FParsec, Version=1.0.0.0, Culture=neutral, PublicKeyToken=40ccfc0a09edbb5d, processorArchitecture=MSIL">
+      <HintPath>..\packages\FParsec.1.1.1\lib\net45\FParsec.dll</HintPath>
+    </Reference>
+    <Reference Include="FParsecCS, Version=1.0.0.0, Culture=neutral, PublicKeyToken=40ccfc0a09edbb5d, processorArchitecture=MSIL">
+      <HintPath>..\packages\FParsec.1.1.1\lib\net45\FParsecCS.dll</HintPath>
+    </Reference>
+    <Reference Include="Fractions, Version=7.2.1.0, Culture=neutral, PublicKeyToken=e629dc3e25c47cef, processorArchitecture=MSIL">
+      <HintPath>..\packages\Fractions.7.2.1\lib\netstandard2.0\Fractions.dll</HintPath>
+    </Reference>
+    <Reference Include="FSharp.Core, Version=4.6.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\FSharp.Core.4.6.0\lib\net45\FSharp.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="ICSharpCode.SharpZipLib, Version=1.3.3.11, Culture=neutral, PublicKeyToken=1b03e6acf1164f73, processorArchitecture=MSIL">
+      <HintPath>..\packages\SharpZipLib.1.3.3\lib\net45\ICSharpCode.SharpZipLib.dll</HintPath>
+    </Reference>
+    <Reference Include="KeraLua, Version=1.3.4.0, Culture=neutral, PublicKeyToken=6a194c04b9c89217, processorArchitecture=MSIL">
+      <HintPath>..\packages\KeraLua.1.3.4\lib\net46\KeraLua.dll</HintPath>
+    </Reference>
+    <Reference Include="MathNet.Numerics, Version=4.15.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\MathNet.Numerics.4.15.0\lib\net461\MathNet.Numerics.dll</HintPath>
+    </Reference>
+    <Reference Include="MathNet.Numerics.Data.Matlab, Version=4.1.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\MathNet.Numerics.Data.Matlab.4.1.0\lib\net461\MathNet.Numerics.Data.Matlab.dll</HintPath>
+    </Reference>
+    <Reference Include="MathNet.Numerics.FSharp, Version=4.15.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\MathNet.Numerics.FSharp.4.15.0\lib\net45\MathNet.Numerics.FSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="MathNet.Symbolics, Version=0.24.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\MathNet.Symbolics.0.24.0\lib\net461\MathNet.Symbolics.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.HashCode, Version=1.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.HashCode.1.1.1\lib\net461\Microsoft.Bcl.HashCode.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IO.RecyclableMemoryStream, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IO.RecyclableMemoryStream.3.0.0\lib\netstandard2.0\Microsoft.IO.RecyclableMemoryStream.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="NLua, Version=1.6.3.0, Culture=neutral, PublicKeyToken=6a194c04b9c89217, processorArchitecture=MSIL">
+      <HintPath>..\packages\NLua.1.6.3\lib\net46\NLua.dll</HintPath>
+      <EmbedInteropTypes>False</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="NPOI.Core, Version=2.7.0.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.7.0\lib\net472\NPOI.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI.OOXML, Version=2.7.0.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.7.0\lib\net472\NPOI.OOXML.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI.OpenXml4Net, Version=2.7.0.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.7.0\lib\net472\NPOI.OpenXml4Net.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI.OpenXmlFormats, Version=2.7.0.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.7.0\lib\net472\NPOI.OpenXmlFormats.dll</HintPath>
+    </Reference>
+    <Reference Include="Serilog, Version=2.0.0.0, Culture=neutral, PublicKeyToken=24c2f752a8e58a10, processorArchitecture=MSIL">
+      <HintPath>..\packages\Serilog.2.11.0\lib\net46\Serilog.dll</HintPath>
+    </Reference>
+    <Reference Include="SharpFluids, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\SharpFluids.3.0.378\lib\net472\SharpFluids.dll</HintPath>
+    </Reference>
+    <Reference Include="SharpProp, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\SharpProp.6.0.4\lib\netstandard2.0\SharpProp.dll</HintPath>
+    </Reference>
+    <Reference Include="SixLabors.Fonts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=d998eea7b14cab13, processorArchitecture=MSIL">
+      <HintPath>..\packages\SixLabors.Fonts.1.0.1\lib\netstandard2.0\SixLabors.Fonts.dll</HintPath>
+    </Reference>
+    <Reference Include="SixLabors.ImageSharp, Version=2.0.0.0, Culture=neutral, PublicKeyToken=d998eea7b14cab13, processorArchitecture=MSIL">
+      <HintPath>..\packages\SixLabors.ImageSharp.2.1.7\lib\net472\SixLabors.ImageSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Memory, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.5.5\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.5.0.0\lib\net45\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Security.AccessControl, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.AccessControl.6.0.0\lib\net461\System.Security.AccessControl.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.Pkcs, Version=6.0.0.3, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Cryptography.Pkcs.6.0.3\lib\net461\System.Security.Cryptography.Pkcs.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.Xml, Version=6.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Cryptography.Xml.6.0.1\lib\net461\System.Security.Cryptography.Xml.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security.Principal.Windows, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Principal.Windows.5.0.0\lib\net461\System.Security.Principal.Windows.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Encoding.CodePages, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Encoding.CodePages.5.0.0\lib\net461\System.Text.Encoding.CodePages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ValueTuple, Version=4.0.2.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.ValueTuple.4.4.0\lib\net47\System.ValueTuple.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows.Forms.DataVisualization" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="UnitsNet, Version=5.0.0.0, Culture=neutral, PublicKeyToken=f8601875a1f041da, processorArchitecture=MSIL">
+      <HintPath>..\packages\UnitsNet.5.9.0\lib\netstandard2.0\UnitsNet.dll</HintPath>
+    </Reference>
+    <Reference Include="UnitsNet.NumberExtensions, Version=5.0.0.0, Culture=neutral, PublicKeyToken=f8601875a1f041da, processorArchitecture=MSIL">
+      <HintPath>..\packages\UnitsNet.NumberExtensions.5.9.0\lib\netstandard2.0\UnitsNet.NumberExtensions.dll</HintPath>
+    </Reference>
+    <Reference Include="UnitsNet.Serialization.JsonNet, Version=5.0.0.0, Culture=neutral, PublicKeyToken=f8601875a1f041da, processorArchitecture=MSIL">
+      <HintPath>..\packages\UnitsNet.Serialization.JsonNet.5.5.0\lib\netstandard2.0\UnitsNet.Serialization.JsonNet.dll</HintPath>
+    </Reference>
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BaseForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BaseForm.Designer.cs">
+      <DependentUpon>BaseForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Compressor\Compressorattribute.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Compressor\Compressorattribute.Designer.cs">
+      <DependentUpon>Compressorattribute.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Compressor\Compressoroutput.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Compressor\Compressoroutput.Designer.cs">
+      <DependentUpon>Compressoroutput.cs</DependentUpon>
+    </Compile>
+    <Compile Include="CSTR\CSTRattribute.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CSTR\CSTRattribute.Designer.cs">
+      <DependentUpon>CSTRattribute.cs</DependentUpon>
+    </Compile>
+    <Compile Include="CSTR\CSTRoutput.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CSTR\CSTRoutput.Designer.cs">
+      <DependentUpon>CSTRoutput.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DSTWU\DSTWUattribute.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DSTWU\DSTWUattribute.Designer.cs">
+      <DependentUpon>DSTWUattribute.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DSTWU\DSTWUoutput.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DSTWU\DSTWUoutput.Designer.cs">
+      <DependentUpon>DSTWUoutput.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ExtendedModuleOutput.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ExtendedModuleOutput.Designer.cs">
+      <DependentUpon>ExtendedModuleOutput.cs</DependentUpon>
+    </Compile>
+    <Compile Include="LuaModule.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="LuaModule.Designer.cs">
+      <DependentUpon>LuaModule.cs</DependentUpon>
+    </Compile>
+    <Compile Include="EstimatedPropsData.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="EstimatedPropsData.Designer.cs">
+      <DependentUpon>EstimatedPropsData.cs</DependentUpon>
+    </Compile>
+    <Compile Include="RunOutPut.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="RunOutPut.Designer.cs">
+      <DependentUpon>RunOutPut.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ProcessSimulate.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ProcessSimulate.Designer.cs">
+      <DependentUpon>ProcessSimulate.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MainForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MainForm.Designer.cs">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OPCUI.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OPCUI.Designer.cs">
+      <DependentUpon>OPCUI.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="SimulateAttribute.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SimulateAttribute.Designer.cs">
+      <DependentUpon>SimulateAttribute.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UICommon\CommonFormHelper.cs" />
+    <Compile Include="UICommon\LoadMysql.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UICommon\LoadMysql.Designer.cs">
+      <DependentUpon>LoadMysql.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UICommon\LoadMysqlHelper.cs" />
+    <Compile Include="UICommon\ResetMysqlPassword.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UICommon\ResetMysqlPassword.Designer.cs">
+      <DependentUpon>ResetMysqlPassword.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UICommon\StringInputCommonForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UICommon\StringInputCommonForm.Designer.cs">
+      <DependentUpon>StringInputCommonForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UICommon\UserLogin.cs" />
+    <Compile Include="UICommon\UserLoginWindow.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UICommon\UserLoginWindow.Designer.cs">
+      <DependentUpon>UserLoginWindow.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UIHelper\EnumConvertHelper.cs" />
+    <Compile Include="UIHelper\LanguageHelper.cs" />
+    <Compile Include="UserPermission.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UserPermission.Designer.cs">
+      <DependentUpon>UserPermission.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="Compressor\Compressorattribute.resx">
+      <DependentUpon>Compressorattribute.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Compressor\Compressoroutput.resx">
+      <DependentUpon>Compressoroutput.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CSTR\CSTRattribute.resx">
+      <DependentUpon>CSTRattribute.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CSTR\CSTRoutput.resx">
+      <DependentUpon>CSTRoutput.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DSTWU\DSTWUattribute.resx">
+      <DependentUpon>DSTWUattribute.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DSTWU\DSTWUoutput.resx">
+      <DependentUpon>DSTWUoutput.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ExtendedModuleOutput.resx">
+      <DependentUpon>ExtendedModuleOutput.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="LuaModule.resx">
+      <DependentUpon>LuaModule.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="OPCUI.resx">
+      <DependentUpon>OPCUI.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="EstimatedPropsData.resx">
+      <DependentUpon>EstimatedPropsData.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RunOutPut.resx">
+      <DependentUpon>RunOutPut.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ProcessSimulate.resx">
+      <DependentUpon>ProcessSimulate.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MainForm.resx">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <EmbeddedResource Include="SimulateAttribute.resx">
+      <DependentUpon>SimulateAttribute.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UICommon\LoadMysql.resx">
+      <DependentUpon>LoadMysql.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UICommon\ResetMysqlPassword.resx">
+      <DependentUpon>ResetMysqlPassword.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UICommon\StringInputCommonForm.resx">
+      <DependentUpon>StringInputCommonForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UICommon\UserLoginWindow.resx">
+      <DependentUpon>UserLoginWindow.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Common\Common.csproj">
+      <Project>{FADCAC05-28BC-4A5C-917D-10B1C4473B2A}</Project>
+      <Name>Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\DiagramDemoModel\DiagramDemoModel.csproj">
+      <Project>{0CFF8D3D-017F-4158-8C18-77BDF2AC569E}</Project>
+      <Name>DiagramDemoModel</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\FastAutomationFrame.Diagram\FastAutomationFrame.Diagram.csproj">
+      <Project>{cd0237ea-b30a-4082-bf9e-02ebecd1bda7}</Project>
+      <Name>FastAutomationFrame.Diagram</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Shapes\BasicsShape\BasicsShape.csproj">
+      <Project>{480174c3-8830-4284-a44b-ff9aa7a64958}</Project>
+      <Name>BasicsShape</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Test\DiagramDemo.BLL.csproj">
+      <Project>{e33b6713-8ae4-4cb9-a26e-f4e6cc3332bf}</Project>
+      <Name>DiagramDemo.BLL</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <ItemGroup>
+    <COMReference Include="OPCAutomation">
+      <Guid>{28E68F91-8D75-11D1-8DC3-3C302A000000}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import Project="..\packages\SharpProp.6.0.4\build\SharpProp.targets" Condition="Exists('..\packages\SharpProp.6.0.4\build\SharpProp.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>这台计算机上缺少此项目引用的 NuGet 程序包。使用“NuGet 程序包还原”可下载这些程序包。有关更多信息，请参见 http://go.microsoft.com/fwlink/?LinkID=322105。缺少的文件是 {0}。</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\SharpProp.6.0.4\build\SharpProp.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\SharpProp.6.0.4\build\SharpProp.targets'))" />
+    <Error Condition="!Exists('..\packages\SharpFluids.3.0.378\build\SharpFluids.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\SharpFluids.3.0.378\build\SharpFluids.targets'))" />
+    <Error Condition="!Exists('..\packages\KeraLua.1.3.4\build\net46\KeraLua.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\KeraLua.1.3.4\build\net46\KeraLua.targets'))" />
+  </Target>
+  <Import Project="..\packages\SharpFluids.3.0.378\build\SharpFluids.targets" Condition="Exists('..\packages\SharpFluids.3.0.378\build\SharpFluids.targets')" />
+  <Import Project="..\packages\KeraLua.1.3.4\build\net46\KeraLua.targets" Condition="Exists('..\packages\KeraLua.1.3.4\build\net46\KeraLua.targets')" />
+</Project>

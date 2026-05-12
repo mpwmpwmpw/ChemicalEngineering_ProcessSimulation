@@ -1,0 +1,1044 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>SharpProp</name>
+    </assembly>
+    <members>
+        <member name="T:SharpProp.FluidInfoAttribute">
+            <summary>
+                Fluid predefined info.
+            </summary>
+        </member>
+        <member name="M:SharpProp.FluidInfoAttribute.#ctor(System.String,System.String,System.Boolean,SharpProp.Mix,System.Double,System.Double)">
+            <summary>
+                Fluid predefined info.
+            </summary>
+            <param name="name">CoolProp internal name.</param>
+            <param name="backend">Type of CoolProp backend.</param>
+            <param name="pure">True if pure or pseudo-pure fluid.</param>
+            <param name="mixType">Mass-based or volume-based mixture.</param>
+            <param name="fractionMin">Minimum possible fraction.</param>
+            <param name="fractionMax">Maximum possible fraction.</param>
+        </member>
+        <member name="P:SharpProp.FluidInfoAttribute.Name">
+            <summary>
+                CoolProp internal name.
+            </summary>
+        </member>
+        <member name="P:SharpProp.FluidInfoAttribute.Backend">
+            <summary>
+                Type of CoolProp backend.
+            </summary>
+        </member>
+        <member name="P:SharpProp.FluidInfoAttribute.Pure">
+            <summary>
+                True if pure or pseudo-pure fluid.
+            </summary>
+        </member>
+        <member name="P:SharpProp.FluidInfoAttribute.MixType">
+            <summary>
+                Mass-based or volume-based mixture.
+            </summary>
+        </member>
+        <member name="P:SharpProp.FluidInfoAttribute.FractionMin">
+            <summary>
+                Minimum possible fraction.
+            </summary>
+        </member>
+        <member name="P:SharpProp.FluidInfoAttribute.FractionMax">
+            <summary>
+                Maximum possible fraction.
+            </summary>
+        </member>
+        <member name="T:SharpProp.FluidsList">
+            <summary>
+                List of CoolProp fluids.
+                See more info about CoolProp
+                <a href="http://www.coolprop.org/fluid_properties/PurePseudoPure.html"> pure and pseudo-pure fluids</a>,
+                <a href="http://www.coolprop.org/fluid_properties/Incompressibles.html">incompressible fluids</a> and
+                <a href="http://www.coolprop.org/coolprop/HighLevelAPI.html#predefined-mixtures">predefined mixtures</a>.
+            </summary>
+        </member>
+        <member name="T:SharpProp.InputPairs">
+            <summary>
+                CoolProp input pairs.
+            </summary>
+        </member>
+        <member name="T:SharpProp.Mix">
+            <summary>
+                Mixture types.
+            </summary>
+        </member>
+        <member name="F:SharpProp.Mix.Mass">
+            <summary>
+                Mass-based mixture.
+            </summary>
+        </member>
+        <member name="F:SharpProp.Mix.Volume">
+            <summary>
+                Volume-based mixture.
+            </summary>
+        </member>
+        <member name="T:SharpProp.Parameters">
+            <summary>
+                CoolProp parameter keys.
+            </summary>
+        </member>
+        <member name="T:SharpProp.Phases">
+            <summary>
+                Phase states of fluids and mixtures.
+            </summary>
+        </member>
+        <member name="M:SharpProp.FluidsListExtensions.CoolPropName(SharpProp.FluidsList)">
+            <summary>
+                Gets access to the CoolProp internal name.
+            </summary>
+            <param name="member">The <see cref="T:SharpProp.FluidsList" /> member.</param>
+            <returns>The CoolProp internal name.</returns>
+        </member>
+        <member name="M:SharpProp.FluidsListExtensions.CoolPropBackend(SharpProp.FluidsList)">
+            <summary>
+                Gets access to the CoolProp backend type.
+            </summary>
+            <param name="member">The <see cref="T:SharpProp.FluidsList" /> member.</param>
+            <returns>The CoolProp backend type.</returns>
+        </member>
+        <member name="M:SharpProp.FluidsListExtensions.Pure(SharpProp.FluidsList)">
+            <summary>
+                Gets access to the type of the fluid (true if pure of pseudo-pure).
+            </summary>
+            <param name="member">The <see cref="T:SharpProp.FluidsList" /> member.</param>
+            <returns>The type of the fluid.</returns>
+        </member>
+        <member name="M:SharpProp.FluidsListExtensions.MixType(SharpProp.FluidsList)">
+            <summary>
+                Gets access to the mixture type.
+            </summary>
+            <param name="member">The <see cref="T:SharpProp.FluidsList" /> member.</param>
+            <returns>The mixture type.</returns>
+        </member>
+        <member name="M:SharpProp.FluidsListExtensions.FractionMin(SharpProp.FluidsList)">
+            <summary>
+                Gets access to the minimum possible fraction.
+            </summary>
+            <param name="member">The <see cref="T:SharpProp.FluidsList" /> member.</param>
+            <returns>The minimum possible fraction (by default, %).</returns>
+        </member>
+        <member name="M:SharpProp.FluidsListExtensions.FractionMax(SharpProp.FluidsList)">
+            <summary>
+                Gets access to the maximum possible fraction.
+            </summary>
+            <param name="member">The <see cref="T:SharpProp.FluidsList" /> member.</param>
+            <returns>The maximum possible fraction (by default, %).</returns>
+        </member>
+        <member name="T:SharpProp.AbstractFluid">
+            <summary>
+                Base class of fluids.
+            </summary>
+        </member>
+        <member name="M:SharpProp.AbstractFluid.Update(SharpProp.IKeyedInput{SharpProp.Parameters},SharpProp.IKeyedInput{SharpProp.Parameters})">
+            <summary>
+                Updates the state of the fluid.
+            </summary>
+            <param name="firstInput">First input property.</param>
+            <param name="secondInput">Second input property.</param>
+            <exception cref="T:System.ArgumentException">Need to define 2 unique inputs!</exception>
+        </member>
+        <member name="P:SharpProp.AbstractFluid.Compressibility">
+            <summary>
+                Compressibility factor (dimensionless).
+            </summary>
+        </member>
+        <member name="P:SharpProp.AbstractFluid.Conductivity">
+            <summary>
+                Thermal conductivity (by default, W/m/K).
+            </summary>
+        </member>
+        <member name="P:SharpProp.AbstractFluid.CriticalPressure">
+            <summary>
+                Absolute pressure at the critical point (by default, kPa).
+            </summary>
+        </member>
+        <member name="P:SharpProp.AbstractFluid.CriticalTemperature">
+            <summary>
+                Temperature at the critical point (by default, °C).
+            </summary>
+        </member>
+        <member name="P:SharpProp.AbstractFluid.Density">
+            <summary>
+                Mass density (by default, kg/m3).
+            </summary>
+        </member>
+        <member name="P:SharpProp.AbstractFluid.DynamicViscosity">
+            <summary>
+                Dynamic viscosity (by default, mPa*s).
+            </summary>
+        </member>
+        <member name="P:SharpProp.AbstractFluid.Enthalpy">
+            <summary>
+                Mass specific enthalpy (by default, kJ/kg).
+            </summary>
+        </member>
+        <member name="P:SharpProp.AbstractFluid.Entropy">
+            <summary>
+                Mass specific entropy (by default, kJ/kg/K).
+            </summary>
+        </member>
+        <member name="P:SharpProp.AbstractFluid.FreezingTemperature">
+            <summary>
+                Temperature at the freezing point (for incompressible fluids) (by default, °C).
+            </summary>
+        </member>
+        <member name="P:SharpProp.AbstractFluid.InternalEnergy">
+            <summary>
+                Mass specific internal energy (by default, kJ/kg).
+            </summary>
+        </member>
+        <member name="P:SharpProp.AbstractFluid.KinematicViscosity">
+            <summary>
+                Kinematic viscosity (by default, cSt).
+            </summary>
+        </member>
+        <member name="P:SharpProp.AbstractFluid.MaxPressure">
+            <summary>
+                Maximum pressure limit (by default, kPa).
+            </summary>
+        </member>
+        <member name="P:SharpProp.AbstractFluid.MaxTemperature">
+            <summary>
+                Maximum temperature limit (by default, °C).
+            </summary>
+        </member>
+        <member name="P:SharpProp.AbstractFluid.MinPressure">
+            <summary>
+                Minimum pressure limit (by default, kPa).
+            </summary>
+        </member>
+        <member name="P:SharpProp.AbstractFluid.MinTemperature">
+            <summary>
+                Minimum temperature limit (by default, °C).
+            </summary>
+        </member>
+        <member name="P:SharpProp.AbstractFluid.MolarMass">
+            <summary>
+                Molar mass (by default, g/mol).
+            </summary>
+        </member>
+        <member name="P:SharpProp.AbstractFluid.Phase">
+            <summary>
+                Phase state.
+            </summary>
+        </member>
+        <member name="P:SharpProp.AbstractFluid.Prandtl">
+            <summary>
+                Prandtl number (dimensionless).
+            </summary>
+        </member>
+        <member name="P:SharpProp.AbstractFluid.Pressure">
+            <summary>
+                Absolute pressure (by default, kPa).
+            </summary>
+        </member>
+        <member name="P:SharpProp.AbstractFluid.Quality">
+            <summary>
+                Mass vapor quality (by default, %).
+            </summary>
+        </member>
+        <member name="P:SharpProp.AbstractFluid.SoundSpeed">
+            <summary>
+                Sound speed (by default, m/s).
+            </summary>
+        </member>
+        <member name="P:SharpProp.AbstractFluid.SpecificHeat">
+            <summary>
+                Mass specific constant pressure specific heat (by default, kJ/kg/K).
+            </summary>
+        </member>
+        <member name="P:SharpProp.AbstractFluid.SurfaceTension">
+            <summary>
+                Surface tension (by default, N/m).
+            </summary>
+        </member>
+        <member name="P:SharpProp.AbstractFluid.Temperature">
+            <summary>
+                Temperature (by default, °C).
+            </summary>
+        </member>
+        <member name="P:SharpProp.AbstractFluid.TriplePressure">
+            <summary>
+                Absolute pressure at the triple point (by default, kPa).
+            </summary>
+        </member>
+        <member name="P:SharpProp.AbstractFluid.TripleTemperature">
+            <summary>
+                Temperature at the triple point (by default, °C).
+            </summary>
+        </member>
+        <member name="T:SharpProp.Fluid">
+            <summary>
+                Pure/pseudo-pure fluid or binary mixture.
+            </summary>
+        </member>
+        <member name="M:SharpProp.Fluid.#ctor(SharpProp.FluidsList,System.Nullable{UnitsNet.Ratio})">
+            <summary>
+                Pure/pseudo-pure fluid or binary mixture.
+            </summary>
+            <param name="name">Selected fluid name.</param>
+            <param name="fraction">Mass-based or volume-based fraction for binary mixtures (optional).</param>
+            <exception cref="T:System.ArgumentException">
+                Invalid fraction value! It should be in [{fractionMin};{fractionMax}] %. Entered value = {fraction} %.
+            </exception>
+            <exception cref="T:System.ArgumentException">Need to define the fraction!</exception>
+        </member>
+        <member name="P:SharpProp.Fluid.Name">
+            <summary>
+                Selected fluid name.
+            </summary>
+        </member>
+        <member name="P:SharpProp.Fluid.Fraction">
+            <summary>
+                Mass-based or volume-based fraction for binary mixtures (by default, %).
+            </summary>
+        </member>
+        <member name="M:SharpProp.Fluid.WithState(SharpProp.IKeyedInput{SharpProp.Parameters},SharpProp.IKeyedInput{SharpProp.Parameters})">
+            <summary>
+                Returns a new fluid instance with a defined state.
+            </summary>
+            <param name="firstInput">First input property.</param>
+            <param name="secondInput">Second input property.</param>
+            <returns>A new fluid instance with a defined state.</returns>
+            <exception cref="T:System.ArgumentException">Need to define 2 unique inputs!</exception>
+        </member>
+        <member name="M:SharpProp.Fluid.IsentropicCompressionTo(UnitsNet.Pressure)">
+            <summary>
+                The process of isentropic compression to a given pressure.
+            </summary>
+            <param name="pressure">Pressure.</param>
+            <returns>The state of the fluid at the end of the process.</returns>
+            <exception cref="T:System.ArgumentException">
+                Compressor outlet pressure should be higher than inlet pressure!
+            </exception>
+        </member>
+        <member name="M:SharpProp.Fluid.CompressionTo(UnitsNet.Pressure,UnitsNet.Ratio)">
+            <summary>
+                The process of compression to a given pressure.
+            </summary>
+            <param name="pressure">Pressure.</param>
+            <param name="isentropicEfficiency">Compressor isentropic efficiency.</param>
+            <returns>The state of the fluid at the end of the process.</returns>
+            <exception cref="T:System.ArgumentException">
+                Compressor outlet pressure should be higher than inlet pressure!
+            </exception>
+            <exception cref="T:System.ArgumentException">Invalid compressor isentropic efficiency!</exception>
+        </member>
+        <member name="M:SharpProp.Fluid.IsenthalpicExpansionTo(UnitsNet.Pressure)">
+            <summary>
+                The process of isenthalpic expansion to a given pressure.
+            </summary>
+            <param name="pressure">Pressure.</param>
+            <returns>The state of the fluid at the end of the process.</returns>
+            <exception cref="T:System.ArgumentException">
+                Expansion valve outlet pressure should be lower than inlet pressure!
+            </exception>
+        </member>
+        <member name="M:SharpProp.Fluid.IsentropicExpansionTo(UnitsNet.Pressure)">
+            <summary>
+                The process of isentropic expansion to a given pressure.
+            </summary>
+            <param name="pressure">Pressure.</param>
+            <returns>The state of the fluid at the end of the process.</returns>
+            <exception cref="T:System.ArgumentException">
+                Expander outlet pressure should be lower than inlet pressure!
+            </exception>
+        </member>
+        <member name="M:SharpProp.Fluid.ExpansionTo(UnitsNet.Pressure,UnitsNet.Ratio)">
+            <summary>
+                The process of expansion to a given pressure.
+            </summary>
+            <param name="pressure">Pressure.</param>
+            <param name="isentropicEfficiency">Expander isentropic efficiency.</param>
+            <returns>The state of the fluid at the end of the process.</returns>
+            <exception cref="T:System.ArgumentException">
+                Expander outlet pressure should be lower than inlet pressure!
+            </exception>
+            <exception cref="T:System.ArgumentException">Invalid expander isentropic efficiency!</exception>
+        </member>
+        <member name="M:SharpProp.Fluid.CoolingTo(UnitsNet.Temperature,System.Nullable{UnitsNet.Pressure})">
+            <summary>
+                The process of cooling to a given temperature.
+            </summary>
+            <param name="temperature">Temperature.</param>
+            <param name="pressureDrop">Pressure drop in the heat exchanger (optional).</param>
+            <returns>The state of the fluid at the end of the process.</returns>
+            <exception cref="T:System.ArgumentException">
+                During the cooling process, the temperature should decrease!
+            </exception>
+            <exception cref="T:System.ArgumentException">Invalid pressure drop in the heat exchanger!</exception>
+        </member>
+        <member name="M:SharpProp.Fluid.CoolingTo(UnitsNet.SpecificEnergy,System.Nullable{UnitsNet.Pressure})">
+            <summary>
+                The process of cooling to a given enthalpy.
+            </summary>
+            <param name="enthalpy">Enthalpy.</param>
+            <param name="pressureDrop">Pressure drop in the heat exchanger (optional).</param>
+            <returns>The state of the fluid at the end of the process.</returns>
+            <exception cref="T:System.ArgumentException">
+                During the cooling process, the enthalpy should decrease!
+            </exception>
+            <exception cref="T:System.ArgumentException">Invalid pressure drop in the heat exchanger!</exception>
+        </member>
+        <member name="M:SharpProp.Fluid.HeatingTo(UnitsNet.Temperature,System.Nullable{UnitsNet.Pressure})">
+            <summary>
+                The process of heating to a given temperature.
+            </summary>
+            <param name="temperature">Temperature.</param>
+            <param name="pressureDrop">Pressure drop in the heat exchanger (optional).</param>
+            <returns>The state of the fluid at the end of the process.</returns>
+            <exception cref="T:System.ArgumentException">
+                During the heating process, the temperature should increase!
+            </exception>
+            <exception cref="T:System.ArgumentException">Invalid pressure drop in the heat exchanger!</exception>
+        </member>
+        <member name="M:SharpProp.Fluid.HeatingTo(UnitsNet.SpecificEnergy,System.Nullable{UnitsNet.Pressure})">
+            <summary>
+                The process of heating to a given enthalpy.
+            </summary>
+            <param name="enthalpy">Enthalpy.</param>
+            <param name="pressureDrop">Pressure drop in the heat exchanger (optional).</param>
+            <returns>The state of the fluid at the end of the process.</returns>
+            <exception cref="T:System.ArgumentException">
+                During the heating process, the enthalpy should increase!
+            </exception>
+            <exception cref="T:System.ArgumentException">Invalid pressure drop in the heat exchanger!</exception>
+        </member>
+        <member name="M:SharpProp.Fluid.BubblePointAt(UnitsNet.Pressure)">
+            <summary>
+                Returns a bubble point at a given pressure.
+            </summary>
+            <param name="pressure">Pressure.</param>
+            <returns>A bubble point at a given pressure.</returns>
+        </member>
+        <member name="M:SharpProp.Fluid.BubblePointAt(UnitsNet.Temperature)">
+            <summary>
+                Returns a bubble point at a given temperature.
+            </summary>
+            <param name="temperature">Temperature.</param>
+            <returns>A bubble point at a given temperature.</returns>
+        </member>
+        <member name="M:SharpProp.Fluid.DewPointAt(UnitsNet.Pressure)">
+            <summary>
+                Returns a dew point at a given pressure.
+            </summary>
+            <param name="pressure">Pressure.</param>
+            <returns>A dew point at a given pressure.</returns>
+        </member>
+        <member name="M:SharpProp.Fluid.DewPointAt(UnitsNet.Temperature)">
+            <summary>
+                Returns a dew point at a given temperature.
+            </summary>
+            <param name="temperature">Temperature.</param>
+            <returns>A dew point at a given temperature.</returns>
+        </member>
+        <member name="M:SharpProp.Fluid.TwoPhasePointAt(UnitsNet.Pressure,UnitsNet.Ratio)">
+            <summary>
+                Returns a two-phase point at a given pressure.
+            </summary>
+            <param name="pressure">Pressure.</param>
+            <param name="quality">Vapor quality.</param>
+            <returns>Two-phase point at a given pressure.</returns>
+        </member>
+        <member name="M:SharpProp.Fluid.Mixing(UnitsNet.Ratio,SharpProp.Fluid,UnitsNet.Ratio,SharpProp.Fluid)">
+            <summary>
+                The mixing process.
+            </summary>
+            <param name="firstSpecificMassFlow">
+                Specific mass flow rate of the fluid at the first state.
+            </param>
+            <param name="first">Fluid at the first state.</param>
+            <param name="secondSpecificMassFlow">
+                Specific mass flow rate of the fluid at the second state.
+            </param>
+            <param name="second">Fluid at the second state.</param>
+            <returns>The state of the fluid at the end of the process.</returns>
+            <exception cref="T:System.ArgumentException">
+                The mixing process is possible only for the same fluids!
+            </exception>
+            <exception cref="T:System.ArgumentException">
+                The mixing process is possible only for flows with the same pressure!
+            </exception>
+        </member>
+        <member name="T:SharpProp.Mixture">
+            <summary>
+                Mass-based mixture of pure fluids.
+            </summary>
+        </member>
+        <member name="M:SharpProp.Mixture.#ctor(System.Collections.Generic.IEnumerable{SharpProp.FluidsList},System.Collections.Generic.IEnumerable{UnitsNet.Ratio})">
+            <summary>
+                Mass-based mixture of pure fluids.
+            </summary>
+            <param name="fluids">List of selected names of pure fluids.</param>
+            <param name="fractions">List of mass-based fractions.</param>
+            <exception cref="T:System.ArgumentException">
+                Invalid input! Fluids and Fractions should be of the same length.
+            </exception>
+            <exception cref="T:System.ArgumentException">
+                Invalid components! All of them should be a pure fluid with HEOS backend.
+            </exception>
+            <exception cref="T:System.ArgumentException">
+                Invalid component mass fractions! All of them should be in (0;100) %.
+            </exception>
+            <exception cref="T:System.ArgumentException">
+                Invalid component mass fractions! Their sum should be equal to 100 %.
+            </exception>
+        </member>
+        <member name="P:SharpProp.Mixture.Fluids">
+            <summary>
+                List of selected names of pure fluids.
+            </summary>
+        </member>
+        <member name="P:SharpProp.Mixture.Fractions">
+            <summary>
+                List of mass-based fractions (by default, %).
+            </summary>
+        </member>
+        <member name="M:SharpProp.Mixture.WithState(SharpProp.IKeyedInput{SharpProp.Parameters},SharpProp.IKeyedInput{SharpProp.Parameters})">
+            <summary>
+                Returns a new mixture instance with a defined state.
+            </summary>
+            <param name="firstInput">First input property.</param>
+            <param name="secondInput">Second input property.</param>
+            <returns>A new mixture instance with a defined state.</returns>
+            <exception cref="T:System.ArgumentException">Need to define 2 unique inputs!</exception>
+        </member>
+        <member name="M:SharpProp.Mixture.CoolingTo(UnitsNet.Temperature,System.Nullable{UnitsNet.Pressure})">
+            <summary>
+                The process of cooling to a given temperature.
+            </summary>
+            <param name="temperature">Temperature.</param>
+            <param name="pressureDrop">Pressure drop in the heat exchanger (optional).</param>
+            <returns>The state of the fluid at the end of the process.</returns>
+            <exception cref="T:System.ArgumentException">
+                During the cooling process, the temperature should decrease!
+            </exception>
+            <exception cref="T:System.ArgumentException">Invalid pressure drop in the heat exchanger!</exception>
+        </member>
+        <member name="M:SharpProp.Mixture.HeatingTo(UnitsNet.Temperature,System.Nullable{UnitsNet.Pressure})">
+            <summary>
+                The process of heating to a given temperature.
+            </summary>
+            <param name="temperature">Temperature.</param>
+            <param name="pressureDrop">Pressure drop in the heat exchanger (optional).</param>
+            <returns>The state of the fluid at the end of the process.</returns>
+            <exception cref="T:System.ArgumentException">
+                During the heating process, the temperature should increase!
+            </exception>
+            <exception cref="T:System.ArgumentException">Invalid pressure drop in the heat exchanger!</exception>
+        </member>
+        <member name="T:SharpProp.HumidAir">
+            <summary>
+                Real humid air (see ASHRAE RP-1485).
+            </summary>
+        </member>
+        <member name="M:SharpProp.HumidAir.WithState(SharpProp.IKeyedInput{System.String},SharpProp.IKeyedInput{System.String},SharpProp.IKeyedInput{System.String})">
+            <summary>
+                Returns a new humid air instance with a defined state.
+            </summary>
+            <param name="fistInput">First input property.</param>
+            <param name="secondInput">Second input property.</param>
+            <param name="thirdInput">Third input property.</param>
+            <returns>A new humid air instance with a defined state.</returns>
+            <exception cref="T:System.ArgumentException">Need to define 3 unique inputs!</exception>
+        </member>
+        <member name="M:SharpProp.HumidAir.Update(SharpProp.IKeyedInput{System.String},SharpProp.IKeyedInput{System.String},SharpProp.IKeyedInput{System.String})">
+            <summary>
+                Updates the state of the humid air.
+            </summary>
+            <param name="firstInput">First input property.</param>
+            <param name="secondInput">Second input property.</param>
+            <param name="thirdInput">Third input property.</param>
+            <exception cref="T:System.ArgumentException">Need to define 3 unique inputs!</exception>
+        </member>
+        <member name="M:SharpProp.HumidAir.DryCoolingTo(UnitsNet.Temperature,System.Nullable{UnitsNet.Pressure})">
+            <summary>
+                The process of cooling without dehumidification to a given temperature.
+            </summary>
+            <param name="temperature">Temperature.</param>
+            <param name="pressureDrop">Pressure drop in the heat exchanger (optional).</param>
+            <returns>The state of the humid air at the end of the process.</returns>
+            <exception cref="T:System.ArgumentException">During the cooling process, the temperature should decrease!</exception>
+            <exception cref="T:System.ArgumentException">
+                The outlet temperature after dry heat transfer should be
+                greater than the dew point temperature!
+            </exception>
+            <exception cref="T:System.ArgumentException">Invalid pressure drop in the heat exchanger!</exception>
+        </member>
+        <member name="M:SharpProp.HumidAir.DryCoolingTo(UnitsNet.SpecificEnergy,System.Nullable{UnitsNet.Pressure})">
+            <summary>
+                The process of cooling without dehumidification to a given enthalpy.
+            </summary>
+            <param name="enthalpy">Enthalpy.</param>
+            <param name="pressureDrop">Pressure drop in the heat exchanger (optional).</param>
+            <returns>The state of the humid air at the end of the process.</returns>
+            <exception cref="T:System.ArgumentException">During the cooling process, the enthalpy should decrease!</exception>
+            <exception cref="T:System.ArgumentException">
+                The outlet enthalpy after dry heat transfer should be
+                greater than the dew point enthalpy!
+            </exception>
+            <exception cref="T:System.ArgumentException">Invalid pressure drop in the heat exchanger!</exception>
+        </member>
+        <member name="M:SharpProp.HumidAir.WetCoolingTo(UnitsNet.Temperature,UnitsNet.RelativeHumidity,System.Nullable{UnitsNet.Pressure})">
+            <summary>
+                The process of cooling with dehumidification
+                to a given temperature and relative humidity ratio.
+            </summary>
+            <param name="temperature">Temperature.</param>
+            <param name="relativeHumidity">Relative humidity ratio.</param>
+            <param name="pressureDrop">Pressure drop in the heat exchanger (optional).</param>
+            <returns>The state of the humid air at the end of the process.</returns>
+            <exception cref="T:System.ArgumentException">During the cooling process, the temperature should decrease!</exception>
+            <exception cref="T:System.ArgumentException">
+                During the wet cooling process, the absolute humidity ratio should decrease!
+            </exception>
+            <exception cref="T:System.ArgumentException">Invalid pressure drop in the heat exchanger!</exception>
+        </member>
+        <member name="M:SharpProp.HumidAir.WetCoolingTo(UnitsNet.Temperature,UnitsNet.Ratio,System.Nullable{UnitsNet.Pressure})">
+            <summary>
+                The process of cooling with dehumidification
+                to a given temperature and absolute humidity ratio.
+            </summary>
+            <param name="temperature">Temperature.</param>
+            <param name="humidity">Absolute humidity ratio.</param>
+            <param name="pressureDrop">Pressure drop in the heat exchanger (optional).</param>
+            <returns>The state of the humid air at the end of the process.</returns>
+            <exception cref="T:System.ArgumentException">During the cooling process, the temperature should decrease!</exception>
+            <exception cref="T:System.ArgumentException">
+                During the wet cooling process, the absolute humidity ratio should decrease!
+            </exception>
+            <exception cref="T:System.ArgumentException">Invalid pressure drop in the heat exchanger!</exception>
+        </member>
+        <member name="M:SharpProp.HumidAir.WetCoolingTo(UnitsNet.SpecificEnergy,UnitsNet.RelativeHumidity,System.Nullable{UnitsNet.Pressure})">
+            <summary>
+                The process of cooling with dehumidification
+                to a given enthalpy and relative humidity ratio.
+            </summary>
+            <param name="enthalpy">Enthalpy.</param>
+            <param name="relativeHumidity">Relative humidity ratio.</param>
+            <param name="pressureDrop">Pressure drop in the heat exchanger (optional).</param>
+            <returns>The state of the humid air at the end of the process.</returns>
+            <exception cref="T:System.ArgumentException">During the cooling process, the enthalpy should decrease!</exception>
+            <exception cref="T:System.ArgumentException">
+                During the wet cooling process, the absolute humidity ratio should decrease!
+            </exception>
+            <exception cref="T:System.ArgumentException">Invalid pressure drop in the heat exchanger!</exception>
+        </member>
+        <member name="M:SharpProp.HumidAir.WetCoolingTo(UnitsNet.SpecificEnergy,UnitsNet.Ratio,System.Nullable{UnitsNet.Pressure})">
+            <summary>
+                The process of cooling with dehumidification
+                to a given enthalpy and absolute humidity ratio.
+            </summary>
+            <param name="enthalpy">Enthalpy.</param>
+            <param name="humidity">Absolute humidity ratio.</param>
+            <param name="pressureDrop">Pressure drop in the heat exchanger (optional).</param>
+            <returns>The state of the humid air at the end of the process.</returns>
+            <exception cref="T:System.ArgumentException"> During the cooling process, the enthalpy should decrease!</exception>
+            <exception cref="T:System.ArgumentException">
+                During the wet cooling process, the absolute humidity ratio should decrease!
+            </exception>
+            <exception cref="T:System.ArgumentException">Invalid pressure drop in the heat exchanger!</exception>
+        </member>
+        <member name="M:SharpProp.HumidAir.HeatingTo(UnitsNet.Temperature,System.Nullable{UnitsNet.Pressure})">
+            <summary>
+                The process of heating to a given temperature.
+            </summary>
+            <param name="temperature">Temperature.</param>
+            <param name="pressureDrop">Pressure drop in the heat exchanger (optional).</param>
+            <returns>The state of the humid air at the end of the process.</returns>
+            <exception cref="T:System.ArgumentException">During the heating process, the temperature should increase!</exception>
+            <exception cref="T:System.ArgumentException">Invalid pressure drop in the heat exchanger!</exception>
+        </member>
+        <member name="M:SharpProp.HumidAir.HeatingTo(UnitsNet.SpecificEnergy,System.Nullable{UnitsNet.Pressure})">
+            <summary>
+                The process of heating to a given enthalpy.
+            </summary>
+            <param name="enthalpy">Enthalpy.</param>
+            <param name="pressureDrop">Pressure drop in the heat exchanger (optional).</param>
+            <returns>The state of the humid air at the end of the process.</returns>
+            <exception cref="T:System.ArgumentException">During the heating process, the enthalpy should increase!</exception>
+            <exception cref="T:System.ArgumentException">Invalid pressure drop in the heat exchanger!</exception>
+        </member>
+        <member name="M:SharpProp.HumidAir.HumidificationByWaterTo(UnitsNet.RelativeHumidity)">
+            <summary>
+                The process of humidification by water (isenthalpic)
+                to a given relative humidity ratio.
+            </summary>
+            <param name="relativeHumidity">Relative humidity ratio.</param>
+            <returns>The state of the humid air at the end of the process.</returns>
+            <exception cref="T:System.ArgumentException">
+                During the humidification process, the absolute humidity ratio should increase!
+            </exception>
+        </member>
+        <member name="M:SharpProp.HumidAir.HumidificationByWaterTo(UnitsNet.Ratio)">
+            <summary>
+                The process of humidification by water (isenthalpic)
+                to a given absolute humidity ratio.
+            </summary>
+            <param name="humidity">Absolute humidity ratio.</param>
+            <returns>The state of the humid air at the end of the process.</returns>
+            <exception cref="T:System.ArgumentException">
+                During the humidification process, the absolute humidity ratio should increase!
+            </exception>
+        </member>
+        <member name="M:SharpProp.HumidAir.HumidificationBySteamTo(UnitsNet.RelativeHumidity)">
+            <summary>
+                The process of humidification by steam (isothermal)
+                to a given relative humidity ratio.
+            </summary>
+            <param name="relativeHumidity">Relative humidity ratio.</param>
+            <returns>The state of the humid air at the end of the process.</returns>
+            <exception cref="T:System.ArgumentException">
+                During the humidification process, the absolute humidity ratio should increase!
+            </exception>
+        </member>
+        <member name="M:SharpProp.HumidAir.HumidificationBySteamTo(UnitsNet.Ratio)">
+            <summary>
+                The process of humidification by steam (isothermal)
+                to a given absolute humidity ratio.
+            </summary>
+            <param name="humidity">Absolute humidity ratio.</param>
+            <returns>The state of the humid air at the end of the process.</returns>
+            <exception cref="T:System.ArgumentException">
+                During the humidification process, the absolute humidity ratio should increase!
+            </exception>
+        </member>
+        <member name="M:SharpProp.HumidAir.Mixing(UnitsNet.Ratio,SharpProp.HumidAir,UnitsNet.Ratio,SharpProp.HumidAir)">
+            <summary>
+                The mixing process.
+            </summary>
+            <param name="firstSpecificMassFlow">
+                Specific mass flow rate of the humid air at the first state.
+            </param>
+            <param name="first">Humid air at the first state.</param>
+            <param name="secondSpecificMassFlow">
+                Specific mass flow rate of the humid air the second state.
+            </param>
+            <param name="second">Humid air at the second state.</param>
+            <returns>The state of the humid air at the end of the process.</returns>
+            <exception cref="T:System.ArgumentException">
+                The mixing process is possible only for flows with the same pressure!
+            </exception>
+        </member>
+        <member name="P:SharpProp.HumidAir.Compressibility">
+            <summary>
+                Compressibility factor (dimensionless).
+            </summary>
+        </member>
+        <member name="P:SharpProp.HumidAir.Conductivity">
+            <summary>
+                Thermal conductivity (by default, W/m/K).
+            </summary>
+        </member>
+        <member name="P:SharpProp.HumidAir.Density">
+            <summary>
+                Mass density per humid air unit (by default, kg/m3).
+            </summary>
+        </member>
+        <member name="P:SharpProp.HumidAir.DewTemperature">
+            <summary>
+                Dew-point temperature (by default, °C).
+            </summary>
+        </member>
+        <member name="P:SharpProp.HumidAir.DynamicViscosity">
+            <summary>
+                Dynamic viscosity (by default, mPa*s).
+            </summary>
+        </member>
+        <member name="P:SharpProp.HumidAir.Enthalpy">
+            <summary>
+                Mass specific enthalpy per humid air (by default, kJ/kg).
+            </summary>
+        </member>
+        <member name="P:SharpProp.HumidAir.Entropy">
+            <summary>
+                Mass specific entropy per humid air (by default, kJ/kg/K).
+            </summary>
+        </member>
+        <member name="P:SharpProp.HumidAir.Humidity">
+            <summary>
+                Absolute humidity ratio (by default, g/kg d.a.).
+            </summary>
+        </member>
+        <member name="P:SharpProp.HumidAir.KinematicViscosity">
+            <summary>
+                Kinematic viscosity (by default, cSt).
+            </summary>
+        </member>
+        <member name="P:SharpProp.HumidAir.PartialPressure">
+            <summary>
+                Partial pressure of water vapor (by default, kPa).
+            </summary>
+        </member>
+        <member name="P:SharpProp.HumidAir.Prandtl">
+            <summary>
+                Prandtl number (dimensionless).
+            </summary>
+        </member>
+        <member name="P:SharpProp.HumidAir.Pressure">
+            <summary>
+                Absolute pressure (by default, kPa).
+            </summary>
+        </member>
+        <member name="P:SharpProp.HumidAir.RelativeHumidity">
+            <summary>
+                Relative humidity ratio (by default, %).
+            </summary>
+        </member>
+        <member name="P:SharpProp.HumidAir.SpecificHeat">
+            <summary>
+                Mass specific constant pressure specific heat per humid air (by default, kJ/kg/K).
+            </summary>
+        </member>
+        <member name="P:SharpProp.HumidAir.Temperature">
+            <summary>
+                Dry-bulb temperature (by default, °C).
+            </summary>
+        </member>
+        <member name="P:SharpProp.HumidAir.WetBulbTemperature">
+            <summary>
+                Wet-bulb temperature (by default, °C).
+            </summary>
+        </member>
+        <member name="T:SharpProp.IClonable`1">
+            <summary>
+                Supports cloning, which creates a new instance of a class with the same value as an existing instance.
+            </summary>
+            <typeparam name="T">Type of the instance.</typeparam>
+        </member>
+        <member name="M:SharpProp.IClonable`1.Clone">
+            <summary>
+                Performs deep (full) copy of the instance.
+            </summary>
+            <returns>Deep copy of the instance.</returns>
+        </member>
+        <member name="T:SharpProp.IFactory`1">
+            <summary>
+                Supports creating of new instances with no defined state.
+            </summary>
+            <typeparam name="T">Type of the instance.</typeparam>
+        </member>
+        <member name="M:SharpProp.IFactory`1.Factory">
+            <summary>
+                Creates a new instance with no defined state.
+            </summary>
+            <returns>A new instance with no defined state.</returns>
+        </member>
+        <member name="T:SharpProp.IJsonable">
+            <summary>
+                Supports converting to a JSON string.
+            </summary>
+        </member>
+        <member name="M:SharpProp.IJsonable.AsJson(System.Boolean)">
+            <summary>
+                Converts the instance to a JSON string.
+            </summary>
+            <param name="indented">True if indented.</param>
+            <returns>A JSON string.</returns>
+        </member>
+        <member name="T:SharpProp.IKeyedInput`1">
+            <summary>
+                CoolProp keyed input interface.
+            </summary>
+            <typeparam name="T">
+                Type of Coolprop internal keys (<see cref="T:SharpProp.Parameters" /> for fluids and mixtures;
+                <see cref="T:System.String" /> for humid air).
+            </typeparam>
+        </member>
+        <member name="P:SharpProp.IKeyedInput`1.CoolPropKey">
+            <summary>
+                CoolProp internal key.
+            </summary>
+        </member>
+        <member name="P:SharpProp.IKeyedInput`1.CoolPropHighLevelKey">
+            <summary>
+                CoolProp key in high-level interface.
+            </summary>
+        </member>
+        <member name="P:SharpProp.IKeyedInput`1.Value">
+            <summary>
+                Input value in SI units.
+            </summary>
+        </member>
+        <member name="T:SharpProp.Input">
+            <summary>
+                CoolProp keyed input for fluids and mixtures.
+            </summary>
+        </member>
+        <member name="M:SharpProp.Input.#ctor(SharpProp.Parameters,System.Double)">
+            <summary>
+                CoolProp keyed input for fluids and mixtures.
+            </summary>
+            <param name="coolPropKey">CoolProp internal key.</param>
+            <param name="value">Input value.</param>
+        </member>
+        <member name="M:SharpProp.Input.Density(UnitsNet.Density)">
+            <summary>
+                Mass density.
+            </summary>
+            <param name="value">The value of the input.</param>
+            <returns>Mass density for the input.</returns>
+        </member>
+        <member name="M:SharpProp.Input.Enthalpy(UnitsNet.SpecificEnergy)">
+            <summary>
+                Mass specific enthalpy.
+            </summary>
+            <param name="value">The value of the input.</param>
+            <returns>Mass specific enthalpy for the input.</returns>
+        </member>
+        <member name="M:SharpProp.Input.Entropy(UnitsNet.SpecificEntropy)">
+            <summary>
+                Mass specific entropy.
+            </summary>
+            <param name="value">The value of the input.</param>
+            <returns>Mass specific entropy for the input.</returns>
+        </member>
+        <member name="M:SharpProp.Input.InternalEnergy(UnitsNet.SpecificEnergy)">
+            <summary>
+                Mass specific internal energy.
+            </summary>
+            <param name="value">The value of the input.</param>
+            <returns>Mass specific internal energy for the input.</returns>
+        </member>
+        <member name="M:SharpProp.Input.Pressure(UnitsNet.Pressure)">
+            <summary>
+                Absolute pressure.
+            </summary>
+            <param name="value">The value of the input.</param>
+            <returns>Absolute pressure for the input.</returns>
+        </member>
+        <member name="M:SharpProp.Input.Quality(UnitsNet.Ratio)">
+            <summary>
+                Mass vapor quality.
+            </summary>
+            <param name="value">The value of the input.</param>
+            <returns>Mass vapor quality for the input.</returns>
+        </member>
+        <member name="M:SharpProp.Input.Temperature(UnitsNet.Temperature)">
+            <summary>
+                Temperature.
+            </summary>
+            <param name="value">The value of the input.</param>
+            <returns>Temperature for the input.</returns>
+        </member>
+        <member name="T:SharpProp.InputHumidAir">
+            <summary>
+                CoolProp keyed input for humid air.
+            </summary>
+        </member>
+        <member name="M:SharpProp.InputHumidAir.#ctor(System.String,System.Double)">
+            <summary>
+                CoolProp keyed input for humid air.
+            </summary>
+            <param name="coolPropKey">CoolProp internal key.</param>
+            <param name="value">Input value.</param>
+        </member>
+        <member name="M:SharpProp.InputHumidAir.Altitude(UnitsNet.Length)">
+            <summary>
+                Altitude above sea level.
+            </summary>
+            <remarks>
+                The pressure will be calculated by altitude above sea level according to ASHRAE Fundamentals Handbook.
+            </remarks>
+            <param name="value">The value of the input.</param>
+            <returns>Altitude above sea level for the input.</returns>
+            <exception cref="T:System.ArgumentOutOfRangeException">
+                Altitude above sea level should be between -5000 and 11000 meters!
+            </exception>
+        </member>
+        <member name="M:SharpProp.InputHumidAir.Density(UnitsNet.Density)">
+            <summary>
+                Mass density per humid air unit.
+            </summary>
+            <param name="value">The value of the input.</param>
+            <returns>Mass density per humid air unit for the input.</returns>
+        </member>
+        <member name="M:SharpProp.InputHumidAir.DewTemperature(UnitsNet.Temperature)">
+            <summary>
+                Dew-point temperature.
+            </summary>
+            <param name="value">The value of the input.</param>
+            <returns>Dew-point temperature for the input.</returns>
+        </member>
+        <member name="M:SharpProp.InputHumidAir.Enthalpy(UnitsNet.SpecificEnergy)">
+            <summary>
+                Mass specific enthalpy per humid air.
+            </summary>
+            <param name="value">The value of the input.</param>
+            <returns>Mass specific enthalpy per humid air for the input.</returns>
+        </member>
+        <member name="M:SharpProp.InputHumidAir.Entropy(UnitsNet.SpecificEntropy)">
+            <summary>
+                Mass specific entropy per humid air.
+            </summary>
+            <param name="value">The value of the input.</param>
+            <returns>Mass specific entropy per humid air for the input.</returns>
+        </member>
+        <member name="M:SharpProp.InputHumidAir.Humidity(UnitsNet.Ratio)">
+            <summary>
+                Absolute humidity ratio.
+            </summary>
+            <param name="value">The value of the input.</param>
+            <returns>Absolute humidity ratio for the input.</returns>
+        </member>
+        <member name="M:SharpProp.InputHumidAir.PartialPressure(UnitsNet.Pressure)">
+            <summary>
+                Partial pressure of water vapor.
+            </summary>
+            <param name="value">The value of the input.</param>
+            <returns>Partial pressure of water vapor for the input.</returns>
+        </member>
+        <member name="M:SharpProp.InputHumidAir.Pressure(UnitsNet.Pressure)">
+            <summary>
+                Absolute pressure.
+            </summary>
+            <param name="value">The value of the input.</param>
+            <returns>Absolute pressure for the input.</returns>
+        </member>
+        <member name="M:SharpProp.InputHumidAir.RelativeHumidity(UnitsNet.RelativeHumidity)">
+            <summary>
+                Relative humidity ratio.
+            </summary>
+            <param name="value">The value of the input.</param>
+            <returns>Relative humidity ratio for the input.</returns>
+        </member>
+        <member name="M:SharpProp.InputHumidAir.Temperature(UnitsNet.Temperature)">
+            <summary>
+                Dry-bulb temperature.
+            </summary>
+            <param name="value">The value of the input.</param>
+            <returns>Dry-bulb temperature for the input.</returns>
+        </member>
+        <member name="M:SharpProp.InputHumidAir.WetBulbTemperature(UnitsNet.Temperature)">
+            <summary>
+                Wet-bulb temperature.
+            </summary>
+            <param name="value">The value of the input.</param>
+            <returns>Wet-bulb temperature for the input.</returns>
+        </member>
+        <member name="T:SharpProp.OutputsValidator">
+            <summary>
+                CoolProp outputs validator.
+            </summary>
+        </member>
+        <member name="M:SharpProp.OutputsValidator.#ctor(System.Double)">
+            <summary>
+                CoolProp outputs validator.
+            </summary>
+            <param name="output">CoolProp output.</param>
+        </member>
+        <member name="M:SharpProp.OutputsValidator.Validate">
+            <summary>
+                Validates the CoolProp output.
+            </summary>
+            <exception cref="T:System.ArgumentException">Invalid or not defined state!</exception>
+        </member>
+    </members>
+</doc>

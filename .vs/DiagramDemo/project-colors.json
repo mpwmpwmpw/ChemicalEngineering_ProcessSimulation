@@ -1,0 +1,46 @@
+{
+  "Version": 1,
+  "ProjectMap": {
+    "3e53db6c-2083-48ed-abe4-d5682f21148c": {
+      "ProjectGuid": "3e53db6c-2083-48ed-abe4-d5682f21148c",
+      "DisplayName": "DiagramDemoUI",
+      "ColorIndex": 0
+    },
+    "480174c3-8830-4284-a44b-ff9aa7a64958": {
+      "ProjectGuid": "480174c3-8830-4284-a44b-ff9aa7a64958",
+      "DisplayName": "BasicsShape",
+      "ColorIndex": 1
+    },
+    "cd0237ea-b30a-4082-bf9e-02ebecd1bda7": {
+      "ProjectGuid": "cd0237ea-b30a-4082-bf9e-02ebecd1bda7",
+      "DisplayName": "FastAutomationFrame.Diagram",
+      "ColorIndex": 2
+    },
+    "a2fe74e1-b743-11d0-ae1a-00a0c90fffc3": {
+      "ProjectGuid": "a2fe74e1-b743-11d0-ae1a-00a0c90fffc3",
+      "DisplayName": "杂项文件",
+      "ColorIndex": -1
+    },
+    "7355a9e8-126d-4095-809e-60ab169bcaec": {
+      "ProjectGuid": "7355a9e8-126d-4095-809e-60ab169bcaec",
+      "DisplayName": "DiagramDemoBLL",
+      "ColorIndex": 3
+    },
+    "0cff8d3d-017f-4158-8c18-77bdf2ac569e": {
+      "ProjectGuid": "0cff8d3d-017f-4158-8c18-77bdf2ac569e",
+      "DisplayName": "DiagramDemoModel",
+      "ColorIndex": 4
+    },
+    "fadcac05-28bc-4a5c-917d-10b1c4473b2a": {
+      "ProjectGuid": "fadcac05-28bc-4a5c-917d-10b1c4473b2a",
+      "DisplayName": "Common",
+      "ColorIndex": 5
+    },
+    "ed40ece1-fc63-4954-a4a4-a29087b866fd": {
+      "ProjectGuid": "ed40ece1-fc63-4954-a4a4-a29087b866fd",
+      "DisplayName": "FastAutomationFrame.Diagram.Shapes",
+      "ColorIndex": 6
+    }
+  },
+  "NextColorIndex": 7
+}
